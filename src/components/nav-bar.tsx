@@ -25,6 +25,14 @@ export function NavBar({ user }: { user: SessionUser }) {
             >
               Queue
             </Link>
+            <a
+              href="https://claude.ai/artifact/NWwoNYAwdn9eqi5pNut9SR"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-gray-600 hover:text-gray-900"
+            >
+              User Manual
+            </a>
           </div>
           <div className="flex items-center gap-3">
             <span
