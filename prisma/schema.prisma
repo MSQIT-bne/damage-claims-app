@@ -102,83 +102,83 @@ model User {
 }
 
 model Claim {
-  id                String             @id @default(cuid())
-  desk365TicketId   String             @unique
-  title             String?
-  description       String?
-  claimType         String             @default("youth-care-damage")
-  claimant          String?
-  incidentDate      DateTime?
-  claimedAmount     Decimal?
-  currency          String?            @default("AUD")
+  id              String    @id @default(cuid())
+  desk365TicketId String    @unique
+  title           String?
+  description     String?
+  claimType       String    @default("youth-care-damage")
+  claimant        String?
+  incidentDate    DateTime?
+  claimedAmount   Decimal?
+  currency        String?   @default("AUD")
 
-  desk365Status     String?
-  syncTimestamp     DateTime?
+  desk365Status String?
+  syncTimestamp DateTime?
 
   processingState   ProcessingState    @default(QUEUED)
   assessmentOutcome AssessmentOutcome?
   assessmentVersion Int                @default(0)
 
-  reviewerId        String?
-  reviewer          User?              @relation("ReviewedBy", fields: [reviewerId], references: [id])
-  reviewTimestamp   DateTime?
-  reviewDecision    String?
+  reviewerId      String?
+  reviewer        User?     @relation("ReviewedBy", fields: [reviewerId], references: [id])
+  reviewTimestamp DateTime?
+  reviewDecision  String?
 
-  createdAt         DateTime           @default(now())
-  updatedAt         DateTime           @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  evidenceFiles     EvidenceFile[]
-  validationIssues  ValidationIssue[]
-  auditEvents       AuditEvent[]
-  assessments       Assessment[]
+  evidenceFiles    EvidenceFile[]
+  validationIssues ValidationIssue[]
+  auditEvents      AuditEvent[]
+  assessments      Assessment[]
 }
 
 model EvidenceFile {
-  id                     String    @id @default(cuid())
-  claimId                String
-  claim                  Claim     @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  id      String @id @default(cuid())
+  claimId String
+  claim   Claim  @relation(fields: [claimId], references: [id], onDelete: Cascade)
 
-  originalFilename       String
-  mimeType               String
-  fileSize               Int
-  sha256                 String
-  sourceAttachmentId     String
+  originalFilename   String
+  mimeType           String
+  fileSize           Int
+  sha256             String
+  sourceAttachmentId String
 
-  storageKey             String
-  uploadTimestamp        DateTime  @default(now())
-  classification         String?
+  storageKey               String
+  uploadTimestamp          DateTime @default(now())
+  classification           String?
   classificationConfidence Float?
 
-  extractedFields        Json?
-  processingErrors       Json?
+  extractedFields  Json?
+  processingErrors Json?
 
-  validationIssues       ValidationIssue[]
+  validationIssues ValidationIssue[]
 }
 
 model ValidationIssue {
-  id               String           @id @default(cuid())
-  claimId          String
-  claim            Claim            @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  id      String @id @default(cuid())
+  claimId String
+  claim   Claim  @relation(fields: [claimId], references: [id], onDelete: Cascade)
 
-  ruleId           String
-  category         IssueCategory
-  severity         IssueSeverity
-  description      String
-  expectedValue    String?
-  observedValue    String?
+  ruleId        String
+  category      IssueCategory
+  severity      IssueSeverity
+  description   String
+  expectedValue String?
+  observedValue String?
 
   fileIds          String[]
   pageOrRegionRefs String[]
   resolutionStatus ResolutionStatus @default(OPEN)
   resolutionNote   String?
 
-  evidenceFiles    EvidenceFile[]
+  evidenceFiles EvidenceFile[]
 }
 
 model Assessment {
-  id                 String             @id @default(cuid())
-  claimId            String
-  claim              Claim              @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  id      String @id @default(cuid())
+  claimId String
+  claim   Claim  @relation(fields: [claimId], references: [id], onDelete: Cascade)
 
   version            Int
   recommendedOutcome AssessmentOutcome
@@ -186,13 +186,13 @@ model Assessment {
   rawOutput          Json
   modelVersion       String?
 
-  createdAt          DateTime           @default(now())
+  createdAt DateTime @default(now())
 }
 
 model AuditEvent {
-  id        String   @id @default(cuid())
-  claimId   String
-  claim     Claim    @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  id      String @id @default(cuid())
+  claimId String
+  claim   Claim  @relation(fields: [claimId], references: [id], onDelete: Cascade)
 
   actorId   String?
   actor     User?    @relation(fields: [actorId], references: [id])
@@ -204,17 +204,17 @@ model AuditEvent {
 }
 
 model ClaimRule {
-  id          String   @id @default(cuid())
+  id          String        @id @default(cuid())
   claimType   String
   ruleId      String
   name        String
   description String
-  isRequired  Boolean  @default(true)
+  isRequired  Boolean       @default(true)
   severity    IssueSeverity @default(HIGH)
   config      Json?
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   @@unique([claimType, ruleId])
 }
